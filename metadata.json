@@ -1,0 +1,6 @@
+{
+  "name": "NIK CHECKER",
+  "description": "Aplikasi pendataan dan deteksi duplikat NIK offline multi-proyek dengan enkripsi lokal, import/ekspor Excel & CSV, serta backup terenkripsi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

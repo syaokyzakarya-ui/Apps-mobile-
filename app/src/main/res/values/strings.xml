@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">NIK CHECKER</string>
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_projects">Proyek</string>
+    <string name="nav_input_check">Input &amp; Cek</string>
+    <string name="nav_database">Database</string>
+    <string name="nav_reports">Laporan</string>
+    <string name="security_title">Keamanan &amp; Backup</string>
+    <string name="offline_badge">100% Offline • Enkripsi Lokal</string>
+    <string name="pin_lock_title">Aplikasi Terkunci</string>
+    <string name="pin_lock_subtitle">Masukkan PIN keamanan untuk mengakses data NIK CHECKER</string>
+    <string name="no_active_project">Belum ada proyek aktif</string>
+    <string name="create_project_cta">Buat Proyek Baru</string>
+    <string name="disclaimer_note">Pemeriksaan memvalidasi format 16 digit dan duplikasi database proyek aktif, bukan verifikasi Dukcapil.</string>
+</resources>
