@@ -14,11 +14,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
-    name: Test & Build Android APK
+    name: Test, Build & Publish APK
     runs-on: ubuntu-latest
 
     steps:
@@ -62,12 +62,39 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug
 
+      - name: Prepare Debug APK file
+        run: |
+          APK_PATH=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          cp "$APK_PATH" NIK-CHECKER-debug.apk
+
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: NIK-CHECKER-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: NIK-CHECKER-debug.apk
           if-no-files-found: error
+
+      - name: Publish Debug APK to GitHub Releases
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG_NAME="${GITHUB_REF_NAME}"
+            RELEASE_TITLE="NIK CHECKER ${TAG_NAME}"
+          else
+            TAG_NAME="v1.0-debug"
+            RELEASE_TITLE="NIK CHECKER Debug APK (Terbaru)"
+          fi
+
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" NIK-CHECKER-debug.apk --clobber
+          else
+            gh release create "$TAG_NAME" NIK-CHECKER-debug.apk \
+              --title "$RELEASE_TITLE" \
+              --notes "Build otomatis APK Debug NIK CHECKER dari commit ${GITHUB_SHA}." \
+              --target "${GITHUB_REF_NAME}"
+          fi
 
       - name: Build Signed Release APK (when GitHub Secrets configured)
         if: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
